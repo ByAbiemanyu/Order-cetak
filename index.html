@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilih Layanan Cetak</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --border: #24324d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 16px 48px;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+    }
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      flex: 0 1 280px;
+      max-width: 300px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+    .body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .title {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .desc {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      flex: 1;
+    }
+   .price {
+      margin: 0 0 12px;
+      color: #86efac;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .btn {
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+    .note {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Mau Pesan Apa Hari Ini?</h1>
+      <p>Klik salah satu foto layanan di bawah untuk langsung chat WhatsApp.</p>
+    </div>
+    <p class="note">Menggunakan Tinta Pigment: Anti luntur jika terkena air, hujan, & stabilo, hasil tajam, awet. Cocok buat arsip, materi, & foto.</p>
+  </div>
+
+
+    <div class="grid" id="catalog"></div>
+
+    <p class="note">File/desain bisa langsung dikirim setelah chat WhatsApp terbuka.</p>
+  </div>
+
+  <script>
+    const WA_NUMBER = "6283847178911"; // Ganti nomor WA kamu (format 62..., tanpa +)
+
+    function makeSvgDataUrl(label, bg1, bg2, emoji) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g)"/>
+          <circle cx="670" cy="110" r="130" fill="#ffffff" fill-opacity="0.08"/>
+          <circle cx="120" cy="520" r="170" fill="#ffffff" fill-opacity="0.06"/>
+          <text x="400" y="255" text-anchor="middle" font-size="110">${emoji}</text>
+          <text x="400" y="375" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="44" font-weight="700">${label}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+    }
+
+    const ITEMS = [
+      {
+        title: "Id Card / Nafuda",
+        desc: "Cetak Id Card/Nafuda untuk kelas LPK.",
+        // Ganti dengan URL/path foto aslimu, misal: "./images/nafuda.jpg"
+        image: makeSvgDataUrl("ID CARD / NAFUDA", "#1d4ed8", "#0f172a", "🪪"),
+        message: "Bim, aku mau pesen *ID Card / Nafuda*.\n- Jumlah: \n- Nama/daftar tulisan:"
+      },
+      {
+        title: "Flashcard Kanji",
+        desc: "Flashcard Kanji praktis (N5/N4/custom) siap pakai untuk hafalan harian.",
+        // Ganti dengan URL/path foto aslimu, misal: "./images/flashcard.jpg"
+        image: makeSvgDataUrl("FLASHCARD KANJI", "#be185d", "#31102f", "🀄"),
+        message: "Bim, aku mau pesan *Flashcard Kanji*.\n- Level/materi: \n- Jumlah set/kartu:"
+      },
+      {
+        title: "Print Custom",
+        desc: "Print dokumen, tugas, materi, atau file bebas sesuai ukuran & kebutuhan.",
+        // Ganti dengan URL/path foto aslimu, misal: "./images/print.jpg"
+        image: makeSvgDataUrl("PRINT CUSTOM", "#047857", "#0b2522", "🖨️"),
+        message: "Bim, aku mau *Print Custom*.\n- Jenis kertas/ukuran: \n- Warna/BW: \n- Jumlah halaman: \n- File kirim di chat ini ya."
+      },
+      {
+        title: "FC Minna No Nihongo II",
+        price: "Rp30.000 / buku",
+        desc: "Fotocopy buku materi Minna No Nihongo II, hasil bersih, rapi, dan siap pakai belajar.",
+        // Ganti dengan URL/path foto aslimu, misal: "./images/fc-mnn2.jpg"
+        image: makeSvgDataUrl("FC MINNA NO NIHONGO II", "#7c3aed", "#1e1b4b", "📚"),
+        message: "Bim, aku mau pesan *FC Minna No Nihongo II*.\n- Jumlah Bab: \n- Finishing (jilid/lakban/biasa):"
+      }
+    ];
+
+    const catalogEl = document.getElementById("catalog");
+
+    ITEMS.forEach((item) => {
+      const a = document.createElement("a");
+      a.className = "product-card";
+      a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(item.message)}`;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      a.innerHTML = `
+        <img class="thumb" src="${item.image}" alt="${item.title}" />
+        <div class="body">
+          <h2 class="title">${item.title}</h2>
+          <p class="desc">${item.desc}</p>
+          ${item.price ? `<div class="price">${item.price}</div>` : ""}
+          <span class="btn">Pesan via WhatsApp</span>
+        </div>
+      `;
+      catalogEl.appendChild(a);
+    });
+  </script>
+</body>
+</html>
